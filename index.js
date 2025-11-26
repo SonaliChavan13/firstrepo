@@ -1,0 +1,60 @@
+//callback function
+// function orderPizza(){
+//     console.log("Pizza is ordered");
+// }
+// function deliverPizza(){
+//     console.log("Pizza is delivered");
+// }
+// function newPreparePizza(callbackFunction){
+//     setTimeout(() => {
+//         console.log("Pizza is preparing");
+//         callbackFunction()
+//     },2000);
+// }
+// orderPizza();
+// newPreparePizza(deliverPizza)
+
+//promise
+// function checkEven(num){
+//     return new Promise((resolve, reject)=> {
+//         setTimeout(() => {
+//             if(num % 2 == 0){
+//                 resolve("Even number");
+//             }else {
+//                 reject("Odd number");
+//             }
+//         }, 1000);
+//     });
+// }
+
+// checkEven(34).
+// then((result)=> {
+//     let mainresult = `Updated msg is ${result}`
+//     console.log(mainresult)
+// })
+// .catch(error => console.log(error))
+
+//using async fucntion to fetch the data
+const mainDiv = document.getElementById("main-content");
+async function getData() {
+    try {
+        const result = await fetch("https://fakestoreapi.com/products/");
+        const data = await result.json();
+        console.log(data);
+
+        data.map((element) => {
+            const subDiv = document.createElement("div");
+            subDiv.className = "card";
+            subDiv.innerHTML = `
+                <img src="${element.image}" alt="" />
+                <h1>${element.title}</h1>
+                <p>${element.description}</p>
+                <p class="price">Rs ${element.price}</p>
+            `;
+            mainDiv.append(subDiv); 
+        });
+    } catch (error) {
+        console.log(error);
+    }
+}
+getData();

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="bgcolor">
+    <!-- <h1>This is js demo</h1>
+    <div id="div-1">
+    </div>
+    <ol id="list"></ol>
+    <button id="clickme">Click Me</button>
+    <button id="btn-1">Click to change bg color</button> -->
+    <div id="main-content">
+        </div>
+    <script src="./index.js">
+        //div1
+        const div1 = document.getElementById("div-1")
+        div1.style.backgroundColor = "pink"
+        div1.style.border = "2px solid red"
+        const myName = "Sonali";
+        const occupation = "Student";
+        const description = "I am a ty computer science student"
+        div1.innerHTML = `<h2> My name is ${myName} 
+        my occupation is ${occupation}</h2>
+        <p> ${description}</p>`
+        
+        //list
+        const nameArr = ["raju", "kaju"];
+        const newlist = document.getElementById("list");
+        nameArr.forEach((name)=>{
+            let li = document.createElement("li");
+            li.textContent = name
+            list.appendChild(li)
+        })
+
+        //eventlistener example
+        const clickmebtn = document.getElementById("clickme");
+        clickmebtn.addEventListener("click", ()=>{
+            console.log("Button clicked");
+        })
+
+        //change bg color of the page when button clicked
+        const btn1 = document.getElementById("btn-1");
+        const color = document.getElementById("bgcolor");
+        btn1.addEventListener("click", ()=>{
+            color.style.backgroundColor = "pink";
+        })
+
+    </script>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+#main-content {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 10px;
+}
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+.card h1 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.card p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #555;
+}
+.card .price {
+    font-weight: bold;
+    color: green;
+    font-size: 18px;
+    margin-top: 10px;
+}
+</style>
+    
+</body>
+</html>
